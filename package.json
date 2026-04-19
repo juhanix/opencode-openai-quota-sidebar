@@ -1,0 +1,45 @@
+{
+  "name": "opencode-openai-quota-sidebar",
+  "version": "0.1.0",
+  "description": "OpenCode TUI plugin that shows OpenAI quota usage in the session sidebar.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "opencode",
+    "plugin",
+    "tui",
+    "openai",
+    "quota",
+    "sidebar"
+  ],
+  "exports": {
+    "./tui": {
+      "import": "./src/tui.tsx",
+      "types": "./dist/tui.d.ts"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "opencode": "^1.0.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.4.11",
+    "@opentui/solid": "^0.1.100",
+    "solid-js": "^1.9.11"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "typescript": "^5.8.2"
+  }
+}
